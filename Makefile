@@ -10,8 +10,9 @@ DEVICE = CCGM1A1
 FREQ   = 10
 CABLE  = dirtyJtag
 CONSTRAINT_FILE ?= gatemateA1_evb
+DESIGNS = gate gates blink
 
-gate gates blink: %: $(BUILD)/%.bit
+$(DESIGNS): %: $(BUILD)/%.bit
 
 $(BUILD)/%.json: %.v
 	mkdir -p $(BUILD)
@@ -24,14 +25,11 @@ $(BUILD)/%_impl.txt: $(BUILD)/%.json $(CONSTRAINT_FILE).ccf
 $(BUILD)/%.bit: $(BUILD)/%_impl.txt
 	gmpack $< $@
 
-flash-%: $(BUILD)/%.bit
+$(addprefix flash-,$(DESIGNS)): flash-%: $(BUILD)/%.bit
 	openFPGALoader -c $(CABLE) $<
-
-keep-%: $(BUILD)/%.bit
-	openFPGALoader -c $(CABLE) -f $<
 
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: gate gates blink clean
+.PHONY: $(DESIGNS) $(addprefix flash-,$(DESIGNS)) clean
 .PRECIOUS: $(BUILD)/%.json $(BUILD)/%_impl.txt

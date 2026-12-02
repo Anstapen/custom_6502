@@ -1,2 +1,2 @@
 PIN_IN "btn" LOC = "IO_SB_B7" | SCHMITT_TRIGGER=true;
-PIN_OUT "led" LOC = "IO_SB_B6";
+PIN_OUT "led" LOC = "IO_EA_B4";

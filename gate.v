@@ -4,6 +4,6 @@ module top (
     output wire led
 );
 
-assign led = btn;
+assign led = ~btn;
 
 endmodule

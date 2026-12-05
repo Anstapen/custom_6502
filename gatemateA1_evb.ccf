@@ -1,2 +1,12 @@
 PIN_IN "btn" LOC = "IO_SB_B7" | SCHMITT_TRIGGER=true;
-PIN_OUT "led" LOC = "IO_EA_B4";
+
+# The additional PMOD leds
+PIN_OUT "pmod_led0" LOC = "IO_EA_A4";
+PIN_OUT "pmod_led1" LOC = "IO_EA_B4";
+PIN_OUT "pmod_led2" LOC = "IO_EA_A5";
+PIN_OUT "pmod_led3" LOC = "IO_EA_B5";
+PIN_OUT "pmod_led4" LOC = "IO_EA_A6";
+PIN_OUT "pmod_led5" LOC = "IO_EA_B6";
+PIN_OUT "pmod_led6" LOC = "IO_EA_A7";
+PIN_OUT "pmod_led7" LOC = "IO_EA_B7";
+PIN_IN "clk" LOC = "IO_SB_A8" | SCHMITT_TRIGGER = true;

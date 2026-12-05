@@ -10,13 +10,19 @@ DEVICE = CCGM1A1
 FREQ   = 10
 CABLE  = dirtyJtag
 CONSTRAINT_FILE ?= gatemateA1_evb
-DESIGNS = gate gates blink
+DESIGNS = gate simple_counter
+
+ifneq ($(filter-out clean,$(or $(MAKECMDGOALS),default)),)
+ifeq ($(shell command -v yosys 2>/dev/null),)
+$(error yosys not found in PATH. Source the OSS CAD Suite first.)
+endif
+endif
 
 $(DESIGNS): %: $(BUILD)/%.bit
 
 $(BUILD)/%.json: %.v
 	mkdir -p $(BUILD)
-	yosys -q -p "read_verilog $<; synth_gatemate -top top -luttree -nomx8 -json $@"
+	yosys -q -l $(BUILD)/$*_yosys.log -p "read_verilog $<; synth_gatemate -top top -luttree -nomx8 -json $@; tee -o /dev/stdout stat"
 
 $(BUILD)/%_impl.txt: $(BUILD)/%.json $(CONSTRAINT_FILE).ccf
 	nextpnr-himbaechel --device $(DEVICE) --json $< \
